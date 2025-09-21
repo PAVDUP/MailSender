@@ -1,108 +1,108 @@
-# 게임 홍보 메일 발송 시스템
+# Mail Sender - Bulk Email Campaign Tool
 
-게임 홍보를 위한 대량 이메일 발송 애플리케이션입니다. CSV/Excel 파일을 통해 수신자 정보와 메일 템플릿을 관리하고, 개인화된 메일을 발송할 수 있습니다.
+A bulk email sending application for game promotion and marketing campaigns. Manage recipient data and email templates via CSV/Excel files, and send personalized emails at scale.
 
-## 주요 기능
+## Key Features
 
-- 📊 CSV/Excel 파일로 수신자 데이터 관리
-- 📝 템플릿 기반 메일 작성 (변수 치환 지원)
-- 👁️ 발송 전 미리보기
-- 📤 대량 메일 발송
-- ✏️ 앱 내에서 데이터 편집 및 저장
+- 📊 Recipient data management via CSV/Excel files
+- 📝 Template-based email composition with variable substitution
+- 👁️ Preview before sending
+- 📤 Bulk email sending
+- ✏️ In-app data editing and saving
 
-## 설치 방법
+## Installation
 
-### 1. 필요한 패키지 설치
+### 1. Install Required Packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. 앱 실행
+### 2. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-브라우저에서 자동으로 http://localhost:8501 이 열립니다.
+The browser will automatically open http://localhost:8501
 
-## 사용 방법
+## Usage Guide
 
-### 1. SMTP 설정 (사이드바)
+### 1. SMTP Configuration (Sidebar)
 
-이메일 발송을 위한 SMTP 서버 정보를 입력합니다:
+Enter SMTP server information for email sending:
 
-- **Gmail 사용 시**:
-  - 서버: smtp.gmail.com
-  - 포트: 587
-  - 앱 비밀번호 필요 ([생성 방법](https://myaccount.google.com/apppasswords))
+- **For Gmail**:
+  - Server: smtp.gmail.com
+  - Port: 587
+  - App password required ([How to generate](https://myaccount.google.com/apppasswords))
 
-- **Naver 사용 시**:
-  - 서버: smtp.naver.com
-  - 포트: 587
-  - 네이버 계정 설정에서 SMTP 사용 설정 필요
+- **For Naver**:
+  - Server: smtp.naver.com
+  - Port: 587
+  - Enable SMTP in Naver account settings
 
-### 2. 수신자 데이터 준비
+### 2. Prepare Recipient Data
 
-**수신자 데이터** 탭에서:
-- 샘플 데이터 생성 버튼으로 예제 확인
-- CSV/Excel 파일 업로드 (필수 컬럼: email)
-- 앱에서 직접 편집 가능
+In the **Recipients** tab:
+- Generate sample data using the button
+- Upload CSV/Excel file (required column: email)
+- Edit directly in the app
 
-예시 파일: `sample_recipients.csv`
+Example file: `sample_recipients.csv`
 
-### 3. 메일 템플릿 작성
+### 3. Create Email Templates
 
-**메일 템플릿** 탭에서:
-- 템플릿 파일 업로드 (필수 컬럼: subject, body)
-- {컬럼명} 형식으로 변수 사용
-- 예: {name}님, {game_title}을 플레이해보세요!
+In the **Templates** tab:
+- Upload template file (required columns: subject, body)
+- Use {column_name} format for variables
+- Example: Hello {name}, try {game_title} today!
 
-예시 파일: `sample_templates.csv`
+Example file: `sample_templates.csv`
 
-### 4. 미리보기
+### 4. Preview
 
-**미리보기** 탭에서:
-- 특정 수신자와 템플릿 선택
-- 실제 치환된 메일 내용 확인
+In the **Preview** tab:
+- Select specific recipient and template
+- Review actual substituted email content
 
-### 5. 메일 발송
+### 5. Send Emails
 
-**발송** 탭에서:
-- 템플릿 선택
-- 테스트 모드로 1명에게만 먼저 발송
-- 전체 발송 진행
+In the **Send** tab:
+- Select template
+- Test with single recipient first
+- Proceed with bulk sending
 
-## 템플릿 변수 사용법
+## Template Variable Usage
 
-템플릿에서 `{변수명}` 형식을 사용하면 자동으로 치환됩니다:
+Use `{variable_name}` format in templates for automatic substitution:
 
 ```
-제목: {name}님, {game_title} 출시!
-본문: 안녕하세요 {name}님,
-      {game_title}이 {platform}에서 {discount} 할인 중입니다.
+Subject: {name}, {game_title} is now available!
+Body: Hello {name},
+      {game_title} is now {discount} off on {platform}.
 ```
 
-수신자 데이터의 컬럼명과 일치하는 변수가 자동으로 치환됩니다.
+Variables matching recipient data column names will be automatically replaced.
 
-## 주의사항
+## Important Notes
 
-- 대량 발송 시 이메일 제공자의 일일 발송 제한 확인
-- Gmail은 일일 500개, Google Workspace는 2000개 제한
-- 스팸 방지를 위해 수신자 동의 확인 필수
-- 테스트 모드로 먼저 확인 후 전체 발송 권장
+- Check email provider's daily sending limits for bulk campaigns
+- Gmail limits: 500/day (personal), 2000/day (Google Workspace)
+- Ensure recipient consent for anti-spam compliance
+- Always test with single email before bulk sending
 
-## 문제 해결
+## Troubleshooting
 
-### Gmail 발송 실패 시
-1. 2단계 인증 활성화 확인
-2. 앱 비밀번호 생성 및 사용
-3. 보안 수준이 낮은 앱 액세스 허용
+### Gmail Sending Issues
+1. Enable 2-factor authentication
+2. Generate and use app password
+3. Allow less secure app access if needed
 
-### 파일 인코딩 문제
-- CSV 파일은 UTF-8 인코딩 사용
-- Excel 파일 사용 권장
+### File Encoding Issues
+- Use UTF-8 encoding for CSV files
+- Excel files recommended for better compatibility
 
-## 라이센스
+## License
 
-이 프로젝트는 자유롭게 사용 가능합니다.
+This project is free to use.

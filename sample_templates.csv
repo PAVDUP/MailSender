@@ -1,52 +1,52 @@
 template_name,subject,body
-일반 홍보,🎮 {name}님을 위한 특별한 게임 - {game_title},"안녕하세요 {name}님!
+General Promotion,🎮 Special Game for {name} - {game_title},"Hello {name}!
 
-오늘 특별히 소개드리고 싶은 게임이 있습니다.
-바로 '{game_title}'입니다!
+Today we have a special game to introduce to you.
+It's '{game_title}'!
 
-이 게임은 {platform}에서 플레이 가능하며,
-지금 특별 할인 {discount}로 만나보실 수 있습니다.
+This game is available on {platform},
+and you can get it now with a special {discount} discount.
 
-주요 특징:
-• 몰입감 있는 스토리라인
-• 뛰어난 그래픽과 사운드
-• 멀티플레이어 지원
+Key Features:
+• Immersive storyline
+• Outstanding graphics and sound
+• Multiplayer support
 
-지금 바로 확인해보세요!
+Check it out now!
 
-감사합니다.
-게임 홍보팀 드림"
-할인 이벤트,💸 {name}님 단독! {game_title} {discount} 할인,"친애하는 {name}님,
+Thank you.
+Game Promotion Team"
+Discount Event,💸 Exclusive for {name}! {game_title} {discount} Off,"Dear {name},
 
-좋은 소식을 전해드립니다!
+We have great news for you!
 
-{game_title}을 단 하루만 {discount} 할인된 가격으로
-구매하실 수 있는 특별한 기회를 드립니다.
+For one day only, you have a special opportunity
+to purchase {game_title} at {discount} off.
 
-🎁 특별 혜택:
-- {discount} 즉시 할인
-- 추가 DLC 무료 제공
-- 한정판 아이템 증정
+🎁 Special Benefits:
+- {discount} instant discount
+- Free additional DLC
+- Limited edition items included
 
-이 기회를 놓치지 마세요!
-{platform}에서 지금 바로 확인 가능합니다.
+Don't miss this opportunity!
+Available now on {platform}.
 
-행운을 빕니다!"
-베타 테스트 초대,🚀 {name}님을 {game_title} 베타 테스트에 초대합니다,"안녕하세요 {name}님,
+Good luck!"
+Beta Test Invitation,🚀 {name}, You're Invited to {game_title} Beta Test,"Hello {name},
 
-귀하를 {game_title}의 베타 테스터로 초대합니다!
+We're inviting you to be a beta tester for {game_title}!
 
-선택받은 소수의 플레이어만 참여할 수 있는 이번 베타 테스트에서
-게임을 먼저 경험하고 피드백을 제공해주세요.
+Join this exclusive beta test for select players
+to experience the game first and provide feedback.
 
-참여 혜택:
-✅ 정식 출시 시 {discount} 할인 쿠폰
-✅ 베타 테스터 전용 칭호
-✅ 크레딧에 이름 등재
-✅ {platform} 독점 아이템
+Participation Benefits:
+✅ {discount} discount coupon at official launch
+✅ Exclusive beta tester title
+✅ Name in credits
+✅ {platform} exclusive items
 
-베타 테스트 기간: 2025년 2월 1일 ~ 2월 15일
+Beta Test Period: February 1-15, 2025
 
-참여를 원하시면 회신 부탁드립니다.
+Please reply if you'd like to participate.
 
-감사합니다."
+Thank you."

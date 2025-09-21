@@ -15,7 +15,7 @@ import base64
 from io import BytesIO
 
 st.set_page_config(
-    page_title="홍보 메일 발송하기~~",
+    page_title="Mail Sender - Bulk Email Campaign Tool",
     page_icon="📧",
     layout="wide"
 )
@@ -76,7 +76,7 @@ def load_file(uploaded_file):
                 st.warning("파일이 비어있습니다.")
                 return None
 
-            st.success(f"✅ '{uploaded_file.name}' 파일을 성공적으로 읽었습니다. ({len(df)}행, {len(df.columns)}열)")
+            st.success(f"✅ Successfully read '{uploaded_file.name}' ({len(df)} rows, {len(df.columns)} columns)")
             return df
 
         except Exception as e:
@@ -86,7 +86,7 @@ def load_file(uploaded_file):
     return None
 
 def substitute_template(template, row_data):
-    """템플릿 내의 {컬럼명}을 실제 데이터로 치환"""
+    """Replace {column_name} in template with actual data"""
     result = template
     pattern = r'\{([^}]+)\}'
     matches = re.findall(pattern, template)
@@ -131,7 +131,7 @@ def process_html_with_images(body, images, image_position='bottom'):
     # Links: [text](url) -> <a href="url">text</a>
     formatted_body = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', formatted_body)
 
-    # 줄바꿈 처리
+    # Line break processing
     formatted_body = formatted_body.replace('\n', '<br>')
 
     # 이미지 HTML 생성
@@ -158,7 +158,7 @@ def process_html_with_images(body, images, image_position='bottom'):
     return html_body
 
 def send_email(smtp_config, recipient, subject, body, images=None, image_position='bottom'):
-    """이메일 발송 (이미지 첨부 지원)"""
+    """Send email (with image attachment support)"""
     try:
         # mixed 타입으로 변경하여 첨부파일과 인라인 이미지 모두 지원
         msg = MIMEMultipart('mixed')
@@ -200,18 +200,18 @@ def send_email(smtp_config, recipient, subject, body, images=None, image_positio
             server.login(smtp_config['email'], smtp_config['password'])
             server.send_message(msg)
 
-        return True, "성공"
+        return True, "Success"
     except Exception as e:
         return False, str(e)
 
-st.title("🎮 홍보 메일 발송하기~~")
+st.title("🎮 Mail Sender - Bulk Email Campaign Tool")
 st.markdown("---")
 
 with st.sidebar:
-    st.header("⚙️ SMTP 설정")
+    st.header("⚙️ SMTP Settings")
 
     smtp_provider = st.selectbox(
-        "이메일 제공자",
+        "Email Provider",
         ["Gmail", "Naver", "Outlook", "Custom"]
     )
 
@@ -226,46 +226,46 @@ with st.sidebar:
         st.session_state.smtp_config['port'] = 587
 
     st.session_state.smtp_config['server'] = st.text_input(
-        "SMTP 서버",
+        "SMTP Server",
         value=st.session_state.smtp_config['server']
     )
 
     st.session_state.smtp_config['port'] = st.number_input(
-        "포트",
+        "Port",
         value=st.session_state.smtp_config['port']
     )
 
     st.session_state.smtp_config['email'] = st.text_input(
-        "발신자 이메일",
+        "Sender Email",
         value=st.session_state.smtp_config['email']
     )
 
     st.session_state.smtp_config['password'] = st.text_input(
-        "비밀번호",
+        "Password",
         value=st.session_state.smtp_config['password'],
         type="password"
     )
 
     if smtp_provider == "Gmail":
-        st.info("Gmail의 경우 앱 비밀번호를 사용하세요.\n[앱 비밀번호 생성](https://myaccount.google.com/apppasswords)")
+        st.info("For Gmail, use an app password.\n[Generate app password](https://myaccount.google.com/apppasswords)")
 
     # 자격 증명 저장/로드 버튼
     st.markdown("---")
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button("💾 설정 저장", use_container_width=True):
+        if st.button("💾 Save Settings", use_container_width=True):
             cred_manager = CredentialManager()
             if cred_manager.save_credentials(st.session_state.smtp_config):
-                st.success("설정이 안전하게 저장되었습니다!")
+                st.success("Settings saved securely!")
             else:
-                st.error("설정 저장에 실패했습니다.")
+                st.error("Failed to save settings.")
 
     with col2:
-        if st.button("🗑️ 저장된 설정 삭제", use_container_width=True):
+        if st.button("🗑️ Delete Saved Settings", use_container_width=True):
             cred_manager = CredentialManager()
             if cred_manager.delete_credentials():
-                st.success("저장된 설정이 삭제되었습니다.")
+                st.success("Saved settings deleted.")
                 st.session_state.smtp_config = {
                     'server': '',
                     'port': 587,
@@ -274,47 +274,47 @@ with st.sidebar:
                 }
                 st.rerun()
             else:
-                st.error("설정 삭제에 실패했습니다.")
+                st.error("Failed to delete settings.")
 
     if st.session_state.smtp_config['email'] and st.session_state.smtp_config['password']:
-        st.success("✅ SMTP 설정 완료")
+        st.success("✅ SMTP configuration complete")
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["📊 수신자 데이터", "📝 메일 템플릿", "🖼️ 이미지", "👁️ 미리보기", "📤 발송"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["📊 Recipients", "📝 Templates", "🖼️ Images", "👁️ Preview", "📤 Send"])
 
 with tab1:
-    st.header("수신자 데이터 관리")
+    st.header("Recipient Data Management")
 
     col1, col2 = st.columns([2, 1])
 
     with col1:
         uploaded_recipients = st.file_uploader(
-            "수신자 파일 업로드 (CSV/Excel)",
+            "Upload Recipients File (CSV/Excel)",
             type=['csv', 'xlsx', 'xls'],
             key="recipients_upload",
-            help="CSV 또는 Excel 파일을 선택하세요. 파일에는 'email' 컬럼이 반드시 포함되어야 합니다."
+            help="Select CSV or Excel file. File must contain 'email' column."
         )
 
         if uploaded_recipients:
-            with st.spinner(f"'{uploaded_recipients.name}' 파일을 읽는 중..."):
+            with st.spinner(f"Reading '{uploaded_recipients.name}' file..."):
                 df = load_file(uploaded_recipients)
                 if df is not None:
                     st.session_state.recipients_df = df
                     # 컬럼 정보 표시
-                    st.info(f"📊 사용 가능한 컬럼: {', '.join(df.columns.tolist())}")
+                    st.info(f"📊 Available columns: {', '.join(df.columns.tolist())}")
 
     with col2:
-        if st.button("샘플 데이터 생성", type="secondary"):
+        if st.button("Generate Sample Data", type="secondary"):
             sample_data = {
                 'email': ['user1@example.com', 'user2@example.com', 'user3@example.com'],
-                'name': ['김철수', '이영희', '박민수'],
-                'game_title': ['슈퍼 RPG', '퍼즐 마스터', '액션 히어로'],
+                'name': ['John Doe', 'Jane Smith', 'Mike Wilson'],
+                'game_title': ['Super RPG', 'Puzzle Master', 'Action Hero'],
                 'discount': ['30%', '50%', '20%']
             }
             st.session_state.recipients_df = pd.DataFrame(sample_data)
-            st.success("샘플 데이터가 생성되었습니다!")
+            st.success("Sample data generated!")
 
     if st.session_state.recipients_df is not None:
-        st.subheader("데이터 편집")
+        st.subheader("Edit Data")
 
         edited_df = st.data_editor(
             st.session_state.recipients_df,
@@ -327,67 +327,67 @@ with tab1:
 
         col1, col2 = st.columns(2)
         with col1:
-            st.metric("총 수신자 수", len(st.session_state.recipients_df))
+            st.metric("Total Recipients", len(st.session_state.recipients_df))
         with col2:
             if 'email' in st.session_state.recipients_df.columns:
                 valid_emails = st.session_state.recipients_df['email'].notna().sum()
-                st.metric("유효한 이메일", valid_emails)
+                st.metric("Valid Emails", valid_emails)
 
         csv = st.session_state.recipients_df.to_csv(index=False).encode('utf-8-sig')
         st.download_button(
-            label="📥 CSV로 저장",
+            label="📥 Save as CSV",
             data=csv,
             file_name=f"recipients_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
             mime="text/csv"
         )
 
 with tab2:
-    st.header("메일 템플릿 관리")
+    st.header("Email Template Management")
 
     col1, col2 = st.columns([2, 1])
 
     with col1:
         uploaded_templates = st.file_uploader(
-            "템플릿 파일 업로드 (CSV/Excel)",
+            "Upload Template File (CSV/Excel)",
             type=['csv', 'xlsx', 'xls'],
             key="templates_upload",
-            help="CSV 또는 Excel 파일을 선택하세요. 파일에는 'subject'와 'body' 컬럼이 반드시 포함되어야 합니다."
+            help="Select CSV or Excel file. File must contain 'subject' and 'body' columns."
         )
 
         if uploaded_templates:
-            with st.spinner(f"'{uploaded_templates.name}' 파일을 읽는 중..."):
+            with st.spinner(f"Reading '{uploaded_templates.name}' file..."):
                 df = load_file(uploaded_templates)
                 if df is not None:
                     st.session_state.templates_df = df
                     # 컬럼 정보 표시
-                    st.info(f"📊 사용 가능한 컬럼: {', '.join(df.columns.tolist())}")
+                    st.info(f"📊 Available columns: {', '.join(df.columns.tolist())}")
 
                     # 필수 컬럼 검증
                     required_cols = ['subject', 'body']
                     missing_cols = [col for col in required_cols if col not in df.columns]
                     if missing_cols:
-                        st.warning(f"⚠️ 다음 필수 컬럼이 없습니다: {', '.join(missing_cols)}")
+                        st.warning(f"⚠️ Missing required columns: {', '.join(missing_cols)}")
 
     with col2:
-        if st.button("샘플 템플릿 생성", type="secondary"):
+        if st.button("Generate Sample Templates", type="secondary"):
             sample_templates = {
-                'template_name': ['기본 홍보', '할인 이벤트', '신규 출시'],
+                'template_name': ['Basic Promotion', 'Discount Event', 'New Release'],
                 'subject': [
-                    '🎮 {name}님, {game_title} 플레이해보세요!',
-                    '💸 {name}님을 위한 {discount} 특별 할인!',
-                    '🚀 신작 {game_title} 출시! {name}님께 먼저 알려드립니다'
+                    '🎮 {name}, try {game_title} today!',
+                    '💸 Special {discount} discount for {name}!',
+                    '🚀 New release: {game_title}! {name}, be the first to know'
                 ],
                 'body': [
-                    '안녕하세요 {name}님!\n\n{game_title}을 소개합니다.\n재미있는 게임 플레이를 경험해보세요!\n\n지금 바로 시작하기: [게임 링크]',
-                    '{name}님 안녕하세요!\n\n특별히 준비한 {discount} 할인 이벤트!\n{game_title}을 특별가로 만나보세요.\n\n기간 한정 이벤트입니다.',
-                    '{name}님께,\n\n드디어 {game_title}이 출시되었습니다!\n얼리버드 특전을 놓치지 마세요.\n\n감사합니다.'
+                    'Hello {name}!\n\nIntroducing {game_title}.\nExperience exciting gameplay!\n\nStart now: [Game Link]',
+                    'Hello {name}!\n\nSpecial {discount} discount event!\nGet {game_title} at a special price.\n\nLimited time offer.',
+                    'Dear {name},\n\n{game_title} has finally launched!\nDon\'t miss the early bird benefits.\n\nThank you.'
                 ]
             }
             st.session_state.templates_df = pd.DataFrame(sample_templates)
-            st.success("샘플 템플릿이 생성되었습니다!")
+            st.success("Sample templates generated!")
 
     if st.session_state.templates_df is not None:
-        st.subheader("템플릿 편집")
+        st.subheader("Edit Templates")
 
         edited_templates = st.data_editor(
             st.session_state.templates_df,
@@ -398,23 +398,23 @@ with tab2:
         if edited_templates is not None and not edited_templates.equals(st.session_state.templates_df):
             st.session_state.templates_df = edited_templates
 
-        st.info("💡 팁: {컬럼명} 형식으로 변수를 입력하면 수신자 데이터로 자동 치환됩니다.")
+        st.info("💡 Tip: Use {column_name} format for variables to be automatically substituted with recipient data.")
 
         csv = st.session_state.templates_df.to_csv(index=False).encode('utf-8-sig')
         st.download_button(
-            label="📥 템플릿 CSV로 저장",
+            label="📥 Save Templates as CSV",
             data=csv,
             file_name=f"templates_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
             mime="text/csv"
         )
 
 with tab3:
-    st.header("이미지 관리")
+    st.header("Image Management")
 
-    st.subheader("📸 이미지 업로드")
+    st.subheader("📸 Upload Images")
 
     uploaded_images = st.file_uploader(
-        "이미지 파일 선택 (여러 개 선택 가능)",
+        "Select image files (multiple selection allowed)",
         type=['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'],
         accept_multiple_files=True,
         key="image_upload"
@@ -445,51 +445,51 @@ with tab3:
 
         # 업로드 성공한 이미지들만 미리보기 표시
         if st.session_state.uploaded_images:
-            st.success(f"총 {len(st.session_state.uploaded_images)}개의 이미지가 업로드되었습니다.")
+            st.success(f"Total {len(st.session_state.uploaded_images)} images uploaded.")
 
             # 미리보기 표시
             preview_cols = st.columns(min(len(st.session_state.uploaded_images), 4))
             for idx, img_data in enumerate(st.session_state.uploaded_images):
                 with preview_cols[idx % len(preview_cols)]:
                     st.image(img_data['bytes'], caption=img_data['name'], use_column_width=True)
-                    st.caption(f"크기: {img_data['size'] / 1024:.1f} KB")
+                    st.caption(f"Size: {img_data['size'] / 1024:.1f} KB")
         else:
-            st.warning("업로드할 수 있는 이미지가 없습니다. 파일을 다시 선택해주세요.")
+            st.warning("No images available to upload. Please select files again.")
 
         # 이미지 순서 관리
         if len(st.session_state.uploaded_images) > 1:
-            st.subheader("🔄 이미지 순서 조정")
-            st.info("이미지는 업로드한 순서대로 이메일에 포함됩니다.")
+            st.subheader("🔄 Adjust Image Order")
+            st.info("Images will be included in the email in the order they were uploaded.")
 
     else:
         if st.session_state.uploaded_images:
-            st.info(f"현재 {len(st.session_state.uploaded_images)}개의 이미지가 저장되어 있습니다.")
+            st.info(f"Currently {len(st.session_state.uploaded_images)} images are stored.")
             cols = st.columns(min(len(st.session_state.uploaded_images), 4))
 
             for idx, img_data in enumerate(st.session_state.uploaded_images):
                 with cols[idx % len(cols)]:
                     st.image(img_data['bytes'], caption=img_data['name'], use_column_width=True)
-                    st.caption(f"크기: {img_data['size'] / 1024:.1f} KB")
+                    st.caption(f"Size: {img_data['size'] / 1024:.1f} KB")
 
-            if st.button("🗑️ 모든 이미지 제거", type="secondary"):
+            if st.button("🗑️ Remove All Images", type="secondary"):
                 st.session_state.uploaded_images = []
                 st.rerun()
         else:
-            st.info("이메일에 첨부할 이미지를 업로드해주세요.")
+            st.info("Please upload images to attach to the email.")
 
     # 이미지 위치 설정
     if st.session_state.uploaded_images:
-        st.subheader("📍 이미지 위치 설정")
+        st.subheader("📍 Image Position Settings")
         st.session_state.image_position = st.radio(
-            "이메일 본문에서 이미지 위치",
+            "Image position in email body",
             options=['top', 'middle', 'bottom'],
-            format_func=lambda x: {'top': '🔝 상단', 'middle': '🔀 중간', 'bottom': '⬇️ 하단'}[x],
+            format_func=lambda x: {'top': '🔝 Top', 'middle': '🔀 Middle', 'bottom': '⬇️ Bottom'}[x],
             horizontal=True,
             index=['top', 'middle', 'bottom'].index(st.session_state.image_position)
         )
 
     # 이미지 사용 안내
-    with st.expander("ℹ️ 이미지 사용 안내"):
+    with st.expander("ℹ️ Image Usage Guide"):
         st.markdown("""
         - **인라인 이미지**: 선택한 위치에 이미지가 표시됩니다.
         - **첨부 파일**: 동시에 첨부 파일로도 포함됩니다.
@@ -511,24 +511,24 @@ with tab4:
         with col1:
             if 'email' in st.session_state.recipients_df.columns:
                 selected_recipient = st.selectbox(
-                    "수신자 선택",
+                    "Select Recipient",
                     st.session_state.recipients_df.index,
                     format_func=lambda x: f"{st.session_state.recipients_df.loc[x, 'email']} ({st.session_state.recipients_df.loc[x, 'name'] if 'name' in st.session_state.recipients_df.columns else 'Unknown'})"
                 )
             else:
-                st.warning("수신자 데이터에 'email' 컬럼이 없습니다.")
+                st.warning("No 'email' column in recipient data.")
                 selected_recipient = None
 
         with col2:
             if 'template_name' in st.session_state.templates_df.columns:
                 selected_template = st.selectbox(
-                    "템플릿 선택",
+                    "Select Template",
                     st.session_state.templates_df.index,
                     format_func=lambda x: st.session_state.templates_df.loc[x, 'template_name']
                 )
             else:
                 selected_template = st.selectbox(
-                    "템플릿 선택",
+                    "Select Template",
                     st.session_state.templates_df.index
                 )
 
@@ -603,7 +603,7 @@ with tab5:
 
     if st.session_state.recipients_df is not None and st.session_state.templates_df is not None:
         if 'email' not in st.session_state.recipients_df.columns:
-            st.error("수신자 데이터에 'email' 컬럼이 필요합니다.")
+            st.error("Recipient data must have 'email' column.")
         elif 'subject' not in st.session_state.templates_df.columns or 'body' not in st.session_state.templates_df.columns:
             st.error("템플릿 데이터에 'subject'와 'body' 컬럼이 필요합니다.")
         else:
@@ -611,14 +611,14 @@ with tab5:
 
             with col1:
                 template_idx = st.selectbox(
-                    "사용할 템플릿",
+                    "Template to use",
                     st.session_state.templates_df.index,
                     format_func=lambda x: st.session_state.templates_df.loc[x, 'template_name'] if 'template_name' in st.session_state.templates_df.columns else f"템플릿 {x}",
                     key="send_template"
                 )
 
             with col2:
-                test_mode = st.checkbox("테스트 모드 (첫 번째 수신자만 발송)", value=True)
+                test_mode = st.checkbox("Test mode (send to first recipient only)", value=True)
 
             template = st.session_state.templates_df.loc[template_idx]
 
@@ -626,19 +626,19 @@ with tab5:
             st.subheader("🖼️ 이미지 첨부 설정")
             if st.session_state.uploaded_images:
                 use_images = st.checkbox(
-                    f"이미지 {len(st.session_state.uploaded_images)}개 포함하여 발송",
+                    f"Include {len(st.session_state.uploaded_images)} images in email",
                     value=True
                 )
                 if use_images:
                     total_size = sum(img['size'] for img in st.session_state.uploaded_images) / 1024 / 1024
                     st.info(f"총 이미지 크기: {total_size:.2f} MB")
                     if total_size > 10:
-                        st.warning("⚠️ 이미지 크기가 크면 일부 메일 서버에서 거부될 수 있습니다.")
+                        st.warning("⚠️ Large image sizes may be rejected by some mail servers.")
             else:
                 use_images = False
                 st.info("첨부할 이미지가 없습니다.")
 
-            if st.button("📤 메일 발송", type="primary"):
+            if st.button("📤 Send Emails", type="primary"):
                 if not st.session_state.smtp_config['email'] or not st.session_state.smtp_config['password']:
                     st.error("SMTP 설정을 먼저 완료해주세요.")
                 else:
@@ -653,7 +653,7 @@ with tab5:
                     for idx, (index, row) in enumerate(recipients.iterrows()):
                         progress = (idx + 1) / total
                         progress_bar.progress(progress)
-                        status_text.text(f"발송 중... {idx + 1}/{total}")
+                        status_text.text(f"Sending... {idx + 1}/{total}")
 
                         email = row['email']
                         subject = substitute_template(str(template['subject']), row)
@@ -679,21 +679,21 @@ with tab5:
 
                         results.append({
                             'email': email,
-                            'status': '✅ 성공' if success else '❌ 실패',
+                            'status': '✅ Success' if success else '❌ Failed',
                             'message': message
                         })
 
                     progress_bar.empty()
                     status_text.empty()
 
-                    st.success(f"발송 완료! 총 {total}건")
+                    st.success(f"Sending complete! Total: {total}")
 
                     results_df = pd.DataFrame(results)
                     st.dataframe(results_df, use_container_width=True)
 
                     csv = results_df.to_csv(index=False).encode('utf-8-sig')
                     st.download_button(
-                        label="📥 발송 결과 다운로드",
+                        label="📥 Download Send Results",
                         data=csv,
                         file_name=f"send_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
                         mime="text/csv"

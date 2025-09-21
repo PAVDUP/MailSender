@@ -1,6 +1,6 @@
 email,name,game_title,discount,platform
-player1@example.com,김철수,드래곤 퀘스트 XII,30%,Steam
-player2@example.com,이영희,마법사의 탑,50%,Epic Games
-player3@example.com,박민수,사이버펑크 레이싱,20%,Steam
-gamer456@example.com,최지훈,우주 전쟁 온라인,40%,자체 플랫폼
-rpgfan@example.com,정수진,판타지 어드벤처,25%,Steam
+player1@example.com,John Smith,Dragon Quest XII,30%,Steam
+player2@example.com,Sarah Johnson,Wizard's Tower,50%,Epic Games
+player3@example.com,Mike Wilson,Cyberpunk Racing,20%,Steam
+gamer456@example.com,David Lee,Space Wars Online,40%,Own Platform
+rpgfan@example.com,Emma Davis,Fantasy Adventure,25%,Steam
